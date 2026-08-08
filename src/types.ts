@@ -37,8 +37,6 @@ export interface Project {
 export interface Education {
   institution: string;
   credential: string;
-  startDate: string;
-  endDate: string;
 }
 
 export interface ResumeData {

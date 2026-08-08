@@ -5,9 +5,9 @@ import type { ResumeData } from '../types';
 export const resumeData: ResumeData = {
   profile: {
     name: 'Marc Minnick',
-    title: 'Software Engineer',
+    title: 'Technical Support Engineer / Automation Engineer',
     tagline: 'I build reliable, well-tested software and enjoy working across the stack.',
-    location: 'Your City, ST',
+    location: 'Philadelphia, PA',
     email: 'marcminnick@outlook.com',
     socials: [
       { label: 'GitHub', url: 'https://github.com/your-handle' },
@@ -18,7 +18,7 @@ export const resumeData: ResumeData = {
   skillGroups: [
     {
       category: 'Languages',
-      skills: ['TypeScript', 'JavaScript', 'Python', 'SQL'],
+      skills: ['PowerShell','Python', 'JavaScript', 'TypeScript', 'SQL'],
     },
     {
       category: 'Frontend',
@@ -32,23 +32,36 @@ export const resumeData: ResumeData = {
 
   experience: [
     {
-      company: 'Company Name',
-      role: 'Job Title',
+      company: 'Susquehanna International Group',
+      role: 'Technical Support Engineer / Automation Engineer',
       startDate: '2023',
       endDate: 'Present',
-      location: 'City, ST',
+      location: 'Bala Cynwyd, PA',
       highlights: [
-        'Describe a key responsibility or achievement.',
-        'Quantify impact where possible (e.g. reduced load time by 40%).',
+        'Breakthrough in automating repetitive tasks, resulting in a 30% increase in team efficiency.',
+        'Developed and maintained internal tools using PowerShell and Python, enhancing workflow and reducing manual errors.',
+        'Collaborated with cross-functional teams to implement new features and resolve technical issues, improving overall product quality.',
       ],
     },
+    {
+      company: 'Wisler Pearlstine, LLP',
+      role: 'IT Support Specialist',
+      startDate: '2020',
+      endDate: '2023',
+      location: 'Blue Bell, PA',
+      highlights: [
+        'Provided technical support to staff and clients, resolving issues promptly and maintaining high satisfaction levels.',
+        'Managed and maintained IT infrastructure, including servers, networks, and software applications.',
+        'Implemented security protocols and best practices, reducing the risk of data breaches and ensuring compliance with industry standards.',
+      ],
+    }
   ],
 
   projects: [
     {
-      name: 'Project Name',
-      description: 'A short description of what the project does and why it matters.',
-      tags: ['TypeScript', 'React'],
+      name: 'Personal Portfolio Website',
+      description: 'A personal website to showcase my projects and skills, built with React and Tailwind CSS.',
+      tags: ['TypeScript', 'React', 'Tailwind CSS', 'Vite'],
       url: 'https://example.com',
       repoUrl: 'https://github.com/your-handle/project',
     },
@@ -56,10 +69,8 @@ export const resumeData: ResumeData = {
 
   education: [
     {
-      institution: 'University Name',
-      credential: 'B.S. in Computer Science',
-      startDate: '2016',
-      endDate: '2020',
+      institution: 'Kutztown University of Pennsylvania',
+      credential: 'B.S. in Computer Science'
     },
   ],
 };
