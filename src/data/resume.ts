@@ -33,7 +33,7 @@ export const resumeData: ResumeData = {
   experience: [
     {
       company: 'Susquehanna International Group',
-      role: 'Technical Support Engineer / Automation Engineer',
+      role: 'Technical Support / Automation Engineer',
       startDate: '2023',
       endDate: 'Present',
       location: 'Bala Cynwyd, PA',
