@@ -1,6 +1,15 @@
-import type { Project } from '../types';
-import { Section } from './Section';
-import { Pill } from './Pill';
+import type { Project } from '@/types';
+import { Section } from '@/components/Section';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
 
 interface ProjectsProps {
   projects: Project[];
@@ -9,32 +18,53 @@ interface ProjectsProps {
 export function Projects({ projects }: ProjectsProps) {
   return (
     <Section id="projects" title="Projects">
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid gap-5 sm:grid-cols-2">
         {projects.map((project) => (
-          <article
+          <Card
             key={project.name}
-            className="rounded-lg border border-border p-5 text-left"
+            className="gap-3 transition-[box-shadow,translate,border-color] duration-300 ease-spring hover:-translate-y-1 hover:border-primary/30 hover:shadow-[0_16px_32px_-20px_var(--primary)]"
           >
-            <h3 className="text-lg font-medium text-heading">{project.name}</h3>
-            <p className="mt-2 text-sm leading-relaxed">{project.description}</p>
-            <ul className="mt-3 flex flex-wrap gap-2">
-              {project.tags.map((tag, index) => (
-                <Pill key={tag} label={tag} index={index} variant="muted" />
-              ))}
-            </ul>
-            <div className="mt-4 flex gap-4 text-sm">
-              {project.url && (
-                <a href={project.url} target="_blank" rel="noreferrer" className="text-accent hover:underline">
-                  Live
-                </a>
-              )}
-              {project.repoUrl && (
-                <a href={project.repoUrl} target="_blank" rel="noreferrer" className="text-accent hover:underline">
-                  Source
-                </a>
-              )}
-            </div>
-          </article>
+            <CardHeader>
+              <CardTitle>{project.name}</CardTitle>
+              <CardDescription>{project.description}</CardDescription>
+            </CardHeader>
+
+            <CardContent>
+              <ul className="flex flex-wrap gap-1.5">
+                {project.tags.map((tag) => (
+                  <li key={tag}>
+                    <Badge variant="secondary" className="px-2.5 py-0.5 text-xs">
+                      {tag}
+                    </Badge>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+
+            {(project.url ?? project.repoUrl) && (
+              <CardFooter className="gap-1">
+                {project.url && (
+                  <Button asChild variant="link" size="sm" className="px-0">
+                    <a href={project.url} target="_blank" rel="noreferrer">
+                      Live ↗
+                    </a>
+                  </Button>
+                )}
+                {project.url && project.repoUrl && (
+                  <span aria-hidden className="px-2 text-muted-foreground">
+                    ·
+                  </span>
+                )}
+                {project.repoUrl && (
+                  <Button asChild variant="link" size="sm" className="px-0">
+                    <a href={project.repoUrl} target="_blank" rel="noreferrer">
+                      Source ↗
+                    </a>
+                  </Button>
+                )}
+              </CardFooter>
+            )}
+          </Card>
         ))}
       </div>
     </Section>
